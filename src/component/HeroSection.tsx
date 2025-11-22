@@ -42,7 +42,7 @@ const HeroSection = () => {
     console.log("WhatsApp button clicked - Hero Section");
     const phoneNumber = "14155238886";
     const message = encodeURIComponent(
-      "Hi, I want to start helping as a blood donor!"
+      "Hi"
     );
     const url = `https://wa.me/${phoneNumber}?text=${message}`;
 

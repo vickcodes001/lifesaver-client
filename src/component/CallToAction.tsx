@@ -10,7 +10,7 @@ const CalltoAction = () => {
     console.log("WhatsApp button clicked - CTA Section");
     const phoneNumber = "14155238886";
     const message = encodeURIComponent(
-      "Hi, I'm ready to help as a blood donor!"
+      "Hi"
     );
     const url = `https://wa.me/${phoneNumber}?text=${message}`;
 
