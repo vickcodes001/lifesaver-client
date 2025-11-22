@@ -37,6 +37,19 @@ const HeroSection = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  // WhatsApp handler function
+  const handleWhatsAppClick = () => {
+    console.log("WhatsApp button clicked - Hero Section");
+    const phoneNumber = "14155238886";
+    const message = encodeURIComponent(
+      "Hi, I want to start helping as a blood donor!"
+    );
+    const url = `https://wa.me/${phoneNumber}?text=${message}`;
+
+    console.log("Opening URL:", url);
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
   if (!isMounted) return null;
 
   return (
@@ -83,7 +96,11 @@ const HeroSection = () => {
               via WhatsApp.
             </p>
 
-            <div className="capitalize flex justify-center items-center gap-3 bg-gradient-to-r from-[#E7000B] to-[#C10007] w-full lg:w-[291px] rounded-full py-3 mt-5 mx-auto lg:mx-0">
+            <button
+              type="button"
+              onClick={handleWhatsAppClick}
+              className="capitalize flex justify-center items-center gap-3 bg-gradient-to-r from-[#E7000B] to-[#C10007] w-full lg:w-[291px] rounded-full py-3 mt-5 mx-auto lg:mx-0 hover:opacity-90 transition-opacity cursor-pointer"
+            >
               <Image
                 src="/images/messaging.png"
                 alt=""
@@ -93,7 +110,7 @@ const HeroSection = () => {
               <p className="text-[14px] lg:text-base">
                 start helping on WhatsApp
               </p>
-            </div>
+            </button>
 
             <p className="text-[#6A7282] text-[12px] lg:text-[14px]">
               No app needed. Works on the WhatsApp you already use.

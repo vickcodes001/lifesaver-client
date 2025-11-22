@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -23,6 +23,16 @@ const NavBar = () => {
     };
   }, [isOpen]);
 
+  // WhatsApp handler function
+  const handleWhatsAppClick = () => {
+    console.log("WhatsApp button clicked");
+    const phoneNumber = "14155238886";
+    const message = encodeURIComponent("Hi");
+    const url = `https://wa.me/${phoneNumber}?text=${message}`;
+
+    console.log("Opening URL:", url);
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <div className="w-full text-white px-4 lg:px-[39px] py-[19px] backdrop-blur-md bg-black/30 fixed top-0 z-50">
@@ -39,7 +49,11 @@ const NavBar = () => {
         </div>
 
         {/* Hamburger Icon */}
-        <button className="lg:hidden" onClick={() => setIsOpen(!isOpen)}>
+        <button
+          type="button"
+          className="lg:hidden"
+          onClick={() => setIsOpen(!isOpen)}
+        >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
 
@@ -51,7 +65,11 @@ const NavBar = () => {
             <Link href="#faq">FAQ</Link>
           </div>
 
-          <button className="capitalize bg-gradient-to-r from-[#E7000B] to-[#C10007] rounded-full px-[24px] py-2">
+          <button
+            type="button"
+            onClick={handleWhatsAppClick}
+            className="capitalize bg-gradient-to-r from-[#E7000B] to-[#C10007] rounded-full px-[24px] py-2 hover:opacity-90 transition-opacity"
+          >
             start helping
           </button>
         </div>
@@ -59,18 +77,34 @@ const NavBar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="lg:hidden fixed top-full left-0 w-full h-[100vh] bg-black/95 border-t border-white/10 py-4">
+        <div className="lg:hidden fixed top-full left-0 w-full h-[100vh] bg-black/95 border-t border-white/10 py-4 z-50">
           <div className="flex flex-col justify-center items-center h-full gap-10 px-4">
-            <Link href="#how-it-works" onClick={() => setIsOpen(false)}>
+            <Link
+              href="#how-it-works"
+              onClick={() => setIsOpen(false)}
+              className="text-lg"
+            >
               How It Works
             </Link>
-            <Link href="#why-us" onClick={() => setIsOpen(false)}>
+            <Link
+              href="#why-us"
+              onClick={() => setIsOpen(false)}
+              className="text-lg"
+            >
               Why Us
             </Link>
-            <Link href="#faq" onClick={() => setIsOpen(false)}>
+            <Link
+              href="#faq"
+              onClick={() => setIsOpen(false)}
+              className="text-lg"
+            >
               FAQ
             </Link>
-            <button className="capitalize bg-gradient-to-r from-[#E7000B] to-[#C10007] rounded-full px-[24px] py-2 w-full">
+            <button
+              type="button"
+              onClick={handleWhatsAppClick}
+              className="capitalize bg-gradient-to-r from-[#E7000B] to-[#C10007] rounded-full px-[24px] py-2 w-full hover:opacity-90 transition-opacity"
+            >
               start helping
             </button>
           </div>
@@ -80,4 +114,4 @@ const NavBar = () => {
   );
 };
 
-export default NavBar
+export default NavBar;

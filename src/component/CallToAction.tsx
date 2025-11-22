@@ -5,6 +5,19 @@ import Image from "next/image";
 import { motion } from "motion/react";
 
 const CalltoAction = () => {
+  // WhatsApp handler function
+  const handleWhatsAppClick = () => {
+    console.log("WhatsApp button clicked - CTA Section");
+    const phoneNumber = "14155238886";
+    const message = encodeURIComponent(
+      "Hi, I'm ready to help as a blood donor!"
+    );
+    const url = `https://wa.me/${phoneNumber}?text=${message}`;
+
+    console.log("Opening URL:", url);
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <div className="flex flex-col items-center bg-black text-white px-4 lg:px-[88px] bg-[radial-gradient(circle_at_center,rgba(255,0,0,0.03),rgba(0,0,0,1)),linear-gradient(to_bottom,rgba(0,0,0,0.2),rgba(0,0,0,1))]">
       <section className="flex flex-col items-center justify-center gap-[20px] lg:gap-[23px] px-4 lg:px-6 py-[60px] lg:py-20">
@@ -32,7 +45,11 @@ const CalltoAction = () => {
           transition={{ duration: 1, ease: "easeInOut", delay: 0.3 }}
           viewport={{ once: true, amount: 0.3 }}
         >
-          <button className="bg-red-600 hover:bg-red-700 transition-colors px-6 lg:px-8 py-3 lg:py-4 rounded-full flex items-center gap-3 text-base lg:text-lg font-medium">
+          <button
+            type="button"
+            onClick={handleWhatsAppClick}
+            className="bg-red-600 hover:bg-red-700 transition-colors px-6 lg:px-8 py-3 lg:py-4 rounded-full flex items-center gap-3 text-base lg:text-lg font-medium cursor-pointer"
+          >
             <MessageCircle className="w-5 h-5 lg:w-6 lg:h-6" />
             I&apos;m Ready to Help
             <span className="ml-1">→</span>
